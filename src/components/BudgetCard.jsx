@@ -2,17 +2,29 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaEdit, FaCheck, FaWallet } from 'react-icons/fa';
 
-const BudgetCard = ({ expense }) => {
+const BudgetCard = ({ expense, user, income }) => {
     const [budget, setBudget] = useState(() => {
-        const savedBudget = localStorage.getItem('monthlyBudget');
+        if (!user) return 50000;
+        const savedBudget = localStorage.getItem(`monthlyBudget_${user.uid}`);
         return savedBudget ? parseFloat(savedBudget) : 50000;
     });
     const [isEditing, setIsEditing] = useState(false);
     const [newBudget, setNewBudget] = useState(budget);
 
+    // Auto-update budget when income changes
     useEffect(() => {
-        localStorage.setItem('monthlyBudget', budget);
-    }, [budget]);
+        if (user && income > 0) {
+            const autoBudget = income > 5000 ? income - 5000 : income;
+            setBudget(autoBudget);
+            localStorage.setItem(`monthlyBudget_${user.uid}`, autoBudget);
+        }
+    }, [income, user]);
+
+    useEffect(() => {
+        if (user) {
+            localStorage.setItem(`monthlyBudget_${user.uid}`, budget);
+        }
+    }, [budget, user]);
 
     const handleSave = () => {
         setBudget(parseFloat(newBudget));

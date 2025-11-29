@@ -16,7 +16,7 @@ const categories = [
   { id: 'other', label: 'Other', icon: <FaEllipsisH /> },
 ];
 
-const AddExpenseForm = () => {
+const AddExpenseForm = ({ user }) => {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
   const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
@@ -25,11 +25,12 @@ const AddExpenseForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (title && amount && date && time) {
+    if (title && amount && date && time && user) {
       // If category is income, ensure amount is positive, otherwise negative for expenses
       const finalAmount = category === 'income' ? Math.abs(parseFloat(amount)) : -Math.abs(parseFloat(amount));
 
       await addDoc(collection(db, "expenses"), {
+        uid: user.uid,
         title,
         amount: finalAmount,
         date,

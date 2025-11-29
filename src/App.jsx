@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "r
 import { useState, useEffect } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth, db } from "./firebase";
-import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
@@ -90,7 +90,7 @@ const AnimatedRoutes = ({ user, income, expense, balance, expenses }) => {
               </div>
 
               {/* Budget Section */}
-              <BudgetCard expense={expense} />
+              <BudgetCard expense={expense} user={user} income={income} />
 
               {/* Analytics Section */}
               <Analytics expenses={expenses} />
@@ -100,7 +100,7 @@ const AnimatedRoutes = ({ user, income, expense, balance, expenses }) => {
                   <ExpenseList expenses={expenses} />
                 </div>
                 <div style={{ position: 'sticky', top: '20px' }}>
-                  <AddExpenseForm />
+                  <AddExpenseForm user={user} />
                 </div>
               </div>
             </motion.div>
@@ -133,12 +133,26 @@ const App = () => {
 
   useEffect(() => {
     if (user) {
-      const q = query(collection(db, "expenses"), orderBy("createdAt", "desc"));
+      // Query expenses for the current user only
+      const q = query(
+        collection(db, "expenses"),
+        where("uid", "==", user.uid)
+      );
+
       const unsubscribe = onSnapshot(q, (snapshot) => {
         const expensesData = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
         }));
+
+        // Sort by createdAt descending (newest first) in JavaScript
+        // to avoid needing a composite index in Firestore
+        expensesData.sort((a, b) => {
+          const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt);
+          const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt);
+          return dateB - dateA;
+        });
+
         setExpenses(expensesData);
 
         const totalIncome = expensesData
