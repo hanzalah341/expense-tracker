@@ -44,19 +44,14 @@ const AnimatedRoutes = ({ user, income, expense, balance, expenses }) => {
               style={{ width: '100%' }}
             >
               <div style={{ marginBottom: '40px', textAlign: 'center' }}>
-                <h1 className="text-gradient" style={{ fontSize: '3rem', fontWeight: '700', marginBottom: '10px' }}>
+                <h1 className="text-gradient dashboard-title">
                   Dashboard
                 </h1>
                 <p style={{ color: 'var(--text-secondary)' }}>Track your financial health in real-time.</p>
               </div>
 
               {/* Bento Grid Stats */}
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: '24px',
-                marginBottom: '40px'
-              }}>
+              <div className="stats-grid">
                 <div className="bento-card">
                   <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '8px' }}>Total Balance</div>
                   <div style={{ fontSize: '2.5rem', fontWeight: '700', color: 'var(--text-primary)' }}>
@@ -95,11 +90,11 @@ const AnimatedRoutes = ({ user, income, expense, balance, expenses }) => {
               {/* Analytics Section */}
               <Analytics expenses={expenses} />
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '24px', alignItems: 'start' }}>
+              <div className="dashboard-layout">
                 <div className="bento-card" style={{ minHeight: '500px' }}>
                   <ExpenseList expenses={expenses} />
                 </div>
-                <div style={{ position: 'sticky', top: '20px' }}>
+                <div className="expense-form-wrapper">
                   <AddExpenseForm user={user} />
                 </div>
               </div>

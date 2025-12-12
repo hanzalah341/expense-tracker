@@ -64,9 +64,9 @@ const ExpenseList = ({ expenses }) => {
 
   return (
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+      <div className="expense-list-header">
         <h3 style={{ color: 'var(--text-primary)', fontSize: '1.1rem', fontWeight: '600' }}>Recent Transactions</h3>
-        <div style={{ position: 'relative', width: '200px' }}>
+        <div className="search-wrapper">
           <FaSearch style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-tertiary)', fontSize: '0.9rem' }} />
           <input
             type="text"

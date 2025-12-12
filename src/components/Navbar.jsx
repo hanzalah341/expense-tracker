@@ -21,55 +21,19 @@ const Navbar = ({ user }) => {
     <motion.nav
       initial={{ y: 100 }}
       animate={{ y: 0 }}
-      className="fixed bottom-8 left-0 right-0 z-50 flex justify-center pointer-events-none"
-      style={{
-        position: 'fixed',
-        bottom: '30px',
-        left: 0,
-        right: 0,
-        display: 'flex',
-        justifyContent: 'center',
-        zIndex: 1000,
-        pointerEvents: 'none'
-      }}
+      className="navbar-container"
     >
-      <div className="glass-panel" style={{
-        display: 'flex',
-        alignItems: 'center',
-        padding: '12px 20px',
-        borderRadius: '24px',
-        gap: '12px',
-        background: 'rgba(255, 255, 255, 0.8)',
-        backdropFilter: 'blur(20px)',
-        border: '1px solid var(--border-subtle)',
-        boxShadow: '0 20px 40px -10px rgba(0,0,0,0.5)',
-        pointerEvents: 'auto'
-      }}>
+      <div className="glass-panel navbar-dock">
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
           return (
             <Link
               key={item.path}
               to={item.path}
-              style={{
-                textDecoration: 'none',
-                position: 'relative'
-              }}
+              className="dock-link"
             >
               <motion.div
-                className="dock-item"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '50px',
-                  height: '50px',
-                  borderRadius: '16px',
-                  color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  background: isActive ? 'rgba(5, 150, 105, 0.1)' : 'transparent',
-                  transition: 'all 0.3s ease'
-                }}
+                className={`dock-item ${isActive ? 'active' : ''}`}
                 whileHover={{
                   scale: 1.1,
                   y: -5,
@@ -78,18 +42,11 @@ const Navbar = ({ user }) => {
                 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <span style={{ fontSize: '1.2rem' }}>{item.icon}</span>
+                <span className="dock-icon">{item.icon}</span>
                 {isActive && (
                   <motion.div
                     layoutId="activeDot"
-                    style={{
-                      position: 'absolute',
-                      bottom: '6px',
-                      width: '4px',
-                      height: '4px',
-                      borderRadius: '50%',
-                      background: 'var(--accent-cyan)'
-                    }}
+                    className="active-dot"
                   />
                 )}
               </motion.div>
@@ -99,22 +56,10 @@ const Navbar = ({ user }) => {
 
         {user && (
           <>
-            <div style={{ width: '1px', height: '24px', background: 'var(--border-subtle)', margin: '0 4px' }} />
+            <div className="dock-divider" />
             <motion.button
               onClick={() => auth.signOut()}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '50px',
-                height: '50px',
-                borderRadius: '16px',
-                border: 'none',
-                background: 'transparent',
-                color: 'var(--accent-rose)',
-                cursor: 'pointer',
-                fontSize: '1.1rem'
-              }}
+              className="dock-logout"
               whileHover={{
                 scale: 1.1,
                 y: -5,

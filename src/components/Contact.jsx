@@ -56,8 +56,7 @@ function Contact() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bento-card"
-        style={{ maxWidth: '900px', width: '100%', padding: '40px' }}
+        className="bento-card contact-card"
       >
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <h1 className="text-gradient" style={{ fontSize: '2.5rem', fontWeight: '700', marginBottom: '16px' }}>
@@ -68,7 +67,7 @@ function Contact() {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '48px' }}>
+        <div className="contact-grid">
           {/* Contact Info */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             <div>
@@ -111,7 +110,7 @@ function Contact() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="name-grid">
               <div>
                 <label style={{ display: 'block', color: 'var(--text-tertiary)', fontSize: '0.8rem', marginBottom: '6px', fontWeight: '500' }}>First Name</label>
                 <input type="text" className="premium-input" placeholder="John" required disabled={isLoading} />

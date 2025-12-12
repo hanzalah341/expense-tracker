@@ -47,7 +47,7 @@ const BudgetCard = ({ expense, user, income }) => {
             transition={{ delay: 0.3 }}
             style={{ marginBottom: '24px' }}
         >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+            <div className="budget-card-header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <div style={{
                         width: '40px',
